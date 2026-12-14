@@ -80,6 +80,7 @@ footer a{color:var(--mute)}
 @media (max-width:520px){.wide{display:none}}
 @media (prefers-reduced-motion:reduce){.stage svg{transition:none}html{scroll-behavior:auto}}
 .past{padding:30px 0}.pastk{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mute);text-align:center}.pastg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.pastg li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(20,33,61,.1);border-radius:10px;padding:12px 12px;color:var(--navy)}.pastg svg{width:26px;height:26px;flex:none;color:#7b8494}.pastg b{display:block;font-size:14px;line-height:1.2}.pastg span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}@media(max-width:900px){.pastg{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.pastg b{font-size:13px}}
+.nums{margin-top:28px}.nums h3{margin:0 0 12px;font-size:20px}.numg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.numg>div{background:#fff;border:1px solid rgba(20,33,61,.1);border-radius:12px;padding:16px 18px}.numg b{display:block;font-size:32px;line-height:1.1;color:var(--navy);font-weight:800}.numg span{display:block;font-size:14px;color:var(--mute);margin-top:6px}.numw{font-size:12.5px;color:var(--mute);margin:10px 0 0;max-width:none}@media(max-width:700px){.numg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -120,6 +121,15 @@ footer a{color:var(--mute)}
     <p class="sub" id="mapsub"></p>
     <div id="map"></div>
     <div class="legend"><span><i style="background:#c1121f"></i><span id="lg-closed">Closed shop</span></span><span><i style="background:#2d6a4f"></i><span id="lg-you">You</span></span><span><i style="background:rgba(232,93,4,.35);border:1px dashed #e85d04"></i>The core area around the closed shop, where your ads run heaviest</span></div>
+    <div class="nums" id="nums" hidden>
+      <h3>Your numbers</h3>
+      <div class="numg">
+        <div><b id="n-up"></b><span id="n-up-l"></span></div>
+        <div><b id="n-val"></b><span id="n-val-l"></span></div>
+        <div><b id="n-be"></b><span id="n-be-l"></span></div>
+      </div>
+      <p class="numw" id="n-work"></p>
+    </div>
   </div>
 </section>
 
@@ -215,19 +225,19 @@ footer a{color:var(--mute)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ---------- data: one entry per shop we have written to ---------- */
-var CLOSURES={ss:{name:"Scissors & Scotch",street:"980 Howell Mill Rd",lat:33.780907,lng:-84.41095,kind:"barbershop",kindShort:"barber"}};
+var CLOSURES={ss:{name:"Scissors & Scotch",street:"980 Howell Mill Rd",lat:33.780907,lng:-84.41095,kind:"barbershop",kindShort:"barber",rev:730,unit:"cut",spend:"haircuts"}};
 var SHOPS={
- "devontae":{c:"ss",n:"Devontae The Barber",d:0.2,lat:33.7831371,lng:-84.4078956},
- "tigers-eye":{c:"ss",n:"Tiger's Eye Barbershop",d:0.3,lat:33.7826157,lng:-84.4164371},
- "prowess":{c:"ss",n:"Prowess Barbershop & Haircare",d:0.8,lat:33.7865297,lng:-84.3990889},
- "tonys":{c:"ss",n:"Tony's Barber Studio",d:1.2,lat:33.7932438,lng:-84.3968081},
- "she-cuts":{c:"ss",n:"She Cuts Barber Studio",d:1.2,lat:33.76331,lng:-84.4101875},
- "barber-boyz":{c:"ss",n:"24 Hour Barber Boyz",d:1.4,lat:33.8006323,lng:-84.4171285},
- "freddie":{c:"ss",n:"Freddie the Barber",d:1.4,lat:33.8006343,lng:-84.4171083},
- "bobbys":{c:"ss",n:"Bobby's Barber Shop",d:1.9,lat:33.7544179,lng:-84.4140945},
- "upper-cuts":{c:"ss",n:"Upper Cuts Barber Shop",d:1.9,lat:33.7545796,lng:-84.4152548},
- "west":{c:"ss",n:"West Barber Shop",d:1.9,lat:33.808362,lng:-84.4122047},
- "241-peachtree":{c:"ss",n:"Barbershop at 241 Peachtree",d:2.0,lat:33.7607536,lng:-84.3872993}
+ "devontae":{c:"ss",n:"Devontae The Barber",d:0.2,lat:33.7831371,lng:-84.4078956,p:55,pk:"own"},
+ "tigers-eye":{c:"ss",n:"Tiger's Eye Barbershop",d:0.3,lat:33.7826157,lng:-84.4164371,p:53,pk:"own"},
+ "prowess":{c:"ss",n:"Prowess Barbershop & Haircare",d:0.8,lat:33.7865297,lng:-84.3990889,p:30,pk:"from"},
+ "tonys":{c:"ss",n:"Tony's Barber Studio",d:1.2,lat:33.7932438,lng:-84.3968081,p:50,pk:"own"},
+ "she-cuts":{c:"ss",n:"She Cuts Barber Studio",d:1.2,lat:33.76331,lng:-84.4101875,p:50,pk:"typical"},
+ "barber-boyz":{c:"ss",n:"24 Hour Barber Boyz",d:1.4,lat:33.8006323,lng:-84.4171285,p:45,pk:"about"},
+ "freddie":{c:"ss",n:"Freddie the Barber",d:1.4,lat:33.8006343,lng:-84.4171083,p:40,pk:"own"},
+ "bobbys":{c:"ss",n:"Bobby's Barber Shop",d:1.9,lat:33.7544179,lng:-84.4140945,p:50,pk:"typical"},
+ "upper-cuts":{c:"ss",n:"Upper Cuts Barber Shop",d:1.9,lat:33.7545796,lng:-84.4152548,p:50,pk:"typical"},
+ "west":{c:"ss",n:"West Barber Shop",d:1.9,lat:33.808362,lng:-84.4122047,p:45,pk:"own"},
+ "241-peachtree":{c:"ss",n:"Barbershop at 241 Peachtree",d:2.0,lat:33.7607536,lng:-84.3872993,p:60,pk:"own"}
 };
 /* ---------- settings ---------- */
 var HOOK="";   /* click-logging address; empty = logging off */
@@ -251,6 +261,16 @@ if(shop){
   document.querySelectorAll("a[data-pack]").forEach(function(a){a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(slug)});
   var sec=document.getElementById("yourmap");sec.hidden=false;
   document.getElementById("mapsub").textContent="The red pin is "+cl.name+". The green pin is "+shop.n+", "+shop.d+" miles away. Your ads run heaviest inside the circle and reach drivers up to 10 miles out.";
+  if(cl.rev&&shop.p){var P=shop.p,VIS=12,FEE=349,val=P*VIS,up=cl.rev*val,upR=Math.round(up/1000)*1000,be=Math.ceil(FEE/P),$=function(n){return "$"+n.toLocaleString("en-US")};
+    var at=shop.pk==="own"?"at your "+$(P)+" "+cl.unit:shop.pk==="from"?"at your "+$(P)+" regular "+cl.unit:shop.pk==="about"?"at about "+$(P)+" a "+cl.unit:"at a typical Atlanta "+cl.unit+" of "+$(P);
+    document.getElementById("n-up").textContent=$(upR);
+    document.getElementById("n-up-l").textContent="a year spent on "+cl.spend+" by "+cl.name+"'s "+cl.rev+" reviewers alone, "+at;
+    document.getElementById("n-val").textContent=$(val);
+    document.getElementById("n-val-l").textContent="what one once-a-month regular is worth to you in a year";
+    document.getElementById("n-be").textContent=be;
+    document.getElementById("n-be-l").textContent="extra "+cl.unit+"s a month covers the "+$(FEE)+" Starter package";
+    document.getElementById("n-work").textContent="These are estimates. "+cl.rev+" Google reviewers x "+VIS+" "+cl.unit+"s a year x "+$(P)+" = "+$(up)+". One regular: "+VIS+" x "+$(P)+" = "+$(val)+". "+$(FEE)+" / "+$(P)+" = "+be+" "+cl.unit+"s, rounded up."+(shop.pk==="typical"?" We could not find your price, so this uses a typical Atlanta price. Tell us yours and we will redo it.":"");
+    document.getElementById("nums").hidden=false}
   document.getElementById("lg-closed").textContent=cl.name+" (closed)";
   document.getElementById("lg-you").textContent=shop.n;
   if(window.L){
