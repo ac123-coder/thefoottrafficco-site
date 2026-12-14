@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foot Traffic Co | A shop near you closed. Reach its customers.</title>
+<meta name="description" content="When a business near you closes, Foot Traffic Co runs local ads to the people who live, work and drive around it and points them to you. Flat monthly price, ad spend included.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--navy:#14213d;--orange:#e85d04;--gold:#ffd166;--green:#2d6a4f;--cream:#f6f4ee;--ink:#1d1d1f;--mute:#5b6270;--line:#e3e0d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
+.logo{font-weight:900;letter-spacing:.02em;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo i{color:var(--orange);font-style:normal}
+.bar a.tel{font-size:15px;text-decoration:none;color:var(--gold);white-space:nowrap}
+.hero{padding:34px 0 46px}
+.eyebrow{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 16px;font-weight:850;text-wrap:balance}
+h1 b{color:var(--gold);font-weight:inherit}
+.lede{font-size:clamp(17px,2.4vw,20px);max-width:660px;margin:0 0 24px;color:#dfe4ee}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;cursor:pointer}
+.btn.go{background:var(--orange);color:#fff}
+.btn.talk{border-color:#fff;color:#fff}
+.btn.dark{border-color:var(--navy);color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:46px 0}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px;max-width:680px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+/* explainer */
+.player{overflow:hidden}
+.stage{position:relative;aspect-ratio:2/1;background:#e9ece2}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.stage svg.on{opacity:1}
+.cap{display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:64px}
+.cap .n{background:var(--navy);color:var(--gold);font-weight:700;font-size:13px;border-radius:5px;padding:3px 8px;white-space:nowrap}
+.cap p{margin:0;font-weight:700;font-size:18px}
+.dots{display:flex;gap:8px;padding:0 18px 16px}
+.dots button{flex:1;height:6px;border:0;border-radius:3px;background:#d9d6cc;padding:0;cursor:pointer}
+.dots button.on{background:var(--orange)}
+.pp{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+/* map */
+#map{height:380px;border-radius:14px;border:1px solid var(--line);z-index:0}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:15px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.steps .card{padding:20px}
+.steps .k{font-weight:800;color:var(--orange);font-size:14px;letter-spacing:.06em}
+.steps h3{margin:4px 0 6px;font-size:19px}
+.steps p{margin:0;color:var(--mute)}
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch}
+.pack{padding:22px;display:flex;flex-direction:column}
+.pack.pick{border:2px solid var(--navy)}
+.pack .tag{align-self:flex-start;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.pack h3{margin:0;font-size:20px}
+.price{font-size:38px;font-weight:850;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.price span{font-size:16px;font-weight:500;color:var(--mute)}
+.pack .inc{color:var(--green);font-weight:700;margin:2px 0 12px}
+.pack ul{margin:0 0 18px;padding-left:20px;color:#333}
+.pack li{margin:4px 0}
+.pack .btn{margin-top:auto;text-align:center}
+.fine{font-size:15px;color:var(--mute);margin-top:16px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px}
+details p{margin:8px 0 0;color:#333;max-width:720px}
+/* call */
+.call{background:var(--navy);color:#fff;border-radius:18px;padding:30px 26px}
+.call h2{color:#fff}.call p{color:#dfe4ee;margin:0 0 18px;max-width:620px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:15px}
+footer a{color:var(--mute)}
+@media (max-width:520px){.wide{display:none}}
+@media (prefers-reduced-motion:reduce){.stage svg{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="./">FOOT TRAFFIC <i>CO</i></a>
+      <a class="tel" href="tel:+14047755059" data-evt="tap_phone_top"><span class="wide">Call or text Alex: </span>404-775-5059</a>
+    </div>
+    <div class="hero">
+      <p class="eyebrow" id="eyebrow">For independent local shops in Atlanta</p>
+      <h1 id="headline">A shop near you just closed. Its customers need somewhere new.</h1>
+      <p class="lede" id="lede">We run local ads to the people who live, work and drive around the closed shop, and point them to the nearest open one: you. One flat monthly price with the ad spend included, and nothing for you to manage.</p>
+      <div class="cta">
+        <a class="btn go" href="#packages" data-evt="cta_start_hero">Ready to go? Start now</a>
+        <a class="btn talk" href="#call" data-evt="cta_call_hero">Book a 15-minute call</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how">How it works, in 30 seconds</h2>
+    <p class="sub">No sound needed. Tap a bar to jump to a step.</p>
+    <div class="card player">
+      <div class="stage" id="stage" aria-hidden="true"></div>
+      <div class="cap"><span class="n" id="capn">1 of 6</span><p id="capt" aria-live="polite"></p><button class="pp" id="pp" type="button">Pause</button></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="yourmap" aria-labelledby="h-map" hidden>
+  <div class="wrap">
+    <h2 id="h-map">Your map</h2>
+    <p class="sub" id="mapsub"></p>
+    <div id="map"></div>
+    <div class="legend"><span><i style="background:#c1121f"></i><span id="lg-closed">Closed shop</span></span><span><i style="background:#2d6a4f"></i><span id="lg-you">You</span></span><span><i style="background:rgba(232,93,4,.35);border:1px dashed #e85d04"></i>The core area around the closed shop, where your ads run heaviest</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">What happens after you start</h2>
+    <p class="sub">You stay the owner of everything. We never ask for a password.</p>
+    <div class="steps">
+      <div class="card"><div class="k">STEP 1</div><h3>You pick a package</h3><p>Pay online in a couple of minutes, or talk to Alex first. Either way works.</p></div>
+      <div class="card"><div class="k">STEP 2</div><h3>You approve two requests</h3><p>One for your Facebook Page, one for your Google Business Profile. Send us a logo, a photo or two, and an offer for first-time customers.</p></div>
+      <div class="card"><div class="k">STEP 3</div><h3>Your ads go live</h3><p>Within a week of setup. They run heaviest closest to the closed shop and reach drivers up to 10 miles out. The ads name your shop and the street, never the closed shop's name.</p></div>
+      <div class="card"><div class="k">EVERY MONTH</div><h3>You see the numbers</h3><p>People reached, clicks, calls, direction requests, and how many new customers used your offer code.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" aria-labelledby="h-packs">
+  <div class="wrap">
+    <h2 id="h-packs">One flat price. Ad spend included.</h2>
+    <p class="sub">Three-month minimum, then month to month. Cancel any time after that.</p>
+    <div class="packs">
+      <div class="card pack">
+        <h3>Starter</h3>
+        <p class="price">$349<span> / month</span></p>
+        <p class="inc">$150 of ad spend included</p>
+        <ul><li>Facebook and Instagram ads</li><li>1 ad design</li><li>Monthly report</li></ul>
+        <a class="btn go" data-pack="starter" data-evt="start_starter" href="https://buy.stripe.com/7sY8wObbrbT21zA6PBfQI00">Start with Starter</a>
+      </div>
+      <div class="card pack pick">
+        <span class="tag">MOST SHOPS PICK THIS</span>
+        <h3>Growth</h3>
+        <p class="price">$699<span> / month</span></p>
+        <p class="inc">$350 of ad spend included</p>
+        <ul><li>Everything in Starter</li><li>Google Search and Maps ads</li><li>2 ad designs</li><li>A "we're nearby" page and a call-tracking number</li></ul>
+        <a class="btn go" data-pack="growth" data-evt="start_growth" href="https://buy.stripe.com/eVqfZggvL5uEdii0rdfQI01">Start with Growth</a>
+      </div>
+      <div class="card pack">
+        <h3>Takeover</h3>
+        <p class="price">$1,499<span> / month</span></p>
+        <p class="inc">$800 of ad spend included</p>
+        <ul><li>Everything in Growth</li><li>Nextdoor ads</li><li>4 ad designs</li><li>Review-request campaign</li><li>Reports every 2 weeks</li></ul>
+        <a class="btn go" data-pack="takeover" data-evt="start_takeover" href="https://buy.stripe.com/aFaeVcfrH7CM5PQc9VfQI02">Start with Takeover</a>
+      </div>
+    </div>
+    <p class="fine">Payments are taken securely by Stripe. By starting you agree to our <a href="terms.html">plain-language terms</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Questions owners ask</h2>
+    <details><summary>Do I need an ad account?</summary><p>No. We pay for and run the ads from our account. You approve two access requests once, for your Facebook Page and your Google Business Profile. It takes about five minutes and you can remove us any time.</p></details>
+    <details><summary>Will the ads name the shop that closed?</summary><p>No. The ads talk about your shop, the street and how close you are. We only name the closed shop privately, to you.</p></details>
+    <details><summary>Are you offering this to other shops near me too?</summary><p>Yes. We contact the independent shops near each closure. The ads you pay for only ever promote your shop.</p></details>
+    <details><summary>What results can I expect?</summary><p>We do not promise sales. We promise real ads in front of people near the closed shop, and a report showing reach, clicks, calls, direction requests and offer codes used. If the ads are not getting attention in the first 30 days, we change them at no charge.</p></details>
+    <details><summary>Why a three-month minimum?</summary><p>People who lose their regular spot try a few places before they settle. One month gets you noticed; three gives them time to come back.</p></details>
+    <details><summary>Who are you?</summary><p>Foot Traffic Co is a small Atlanta business. Alex answers the phone and the email.</p></details>
+  </div>
+</section>
+
+<section id="call" aria-labelledby="h-call">
+  <div class="wrap">
+    <div class="call">
+      <h2 id="h-call">Rather talk first?</h2>
+      <p>Fifteen minutes with Alex. We look at your map together, answer your questions and tell you which package fits. No pressure either way.</p>
+      <div class="cta">
+        <a class="btn go" id="bookbtn" href="mailto:the.foot.traffic.company@gmail.com?subject=Book%20a%2015-minute%20call&body=Shop%20name%3A%0AGood%20times%20for%20me%3A%0ABest%20number%3A" data-evt="cta_call_book">Book a 15-minute call</a>
+        <a class="btn talk" href="tel:+14047755059" data-evt="tap_phone_call">Call or text 404-775-5059</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Foot Traffic Co</strong> · 1331 Spring St NW, Atlanta, GA 30309 · <a href="tel:+14047755059">404-775-5059</a> · <a href="mailto:the.foot.traffic.company@gmail.com">the.foot.traffic.company@gmail.com</a></p>
+    <p><a href="terms.html">Terms</a> · Got a postcard or email from us and want no more? Reply "stop" or tell us at the number above.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ---------- data: one entry per shop we have written to ---------- */
+var CLOSURES={ss:{name:"Scissors & Scotch",street:"980 Howell Mill Rd",lat:33.780907,lng:-84.41095,kind:"barbershop",kindShort:"barber"}};
+var SHOPS={
+ "devontae":{c:"ss",n:"Devontae The Barber",d:0.2,lat:33.7831371,lng:-84.4078956},
+ "tigers-eye":{c:"ss",n:"Tiger's Eye Barbershop",d:0.3,lat:33.7826157,lng:-84.4164371},
+ "prowess":{c:"ss",n:"Prowess Barbershop & Haircare",d:0.8,lat:33.7865297,lng:-84.3990889},
+ "tonys":{c:"ss",n:"Tony's Barber Studio",d:1.2,lat:33.7932438,lng:-84.3968081},
+ "she-cuts":{c:"ss",n:"She Cuts Barber Studio",d:1.2,lat:33.76331,lng:-84.4101875},
+ "barber-boyz":{c:"ss",n:"24 Hour Barber Boyz",d:1.4,lat:33.8006323,lng:-84.4171285},
+ "freddie":{c:"ss",n:"Freddie the Barber",d:1.4,lat:33.8006343,lng:-84.4171083},
+ "bobbys":{c:"ss",n:"Bobby's Barber Shop",d:1.9,lat:33.7544179,lng:-84.4140945},
+ "upper-cuts":{c:"ss",n:"Upper Cuts Barber Shop",d:1.9,lat:33.7545796,lng:-84.4152548},
+ "west":{c:"ss",n:"West Barber Shop",d:1.9,lat:33.808362,lng:-84.4122047},
+ "241-peachtree":{c:"ss",n:"Barbershop at 241 Peachtree",d:2.0,lat:33.7607536,lng:-84.3872993}
+};
+/* ---------- settings ---------- */
+var HOOK="";   /* click-logging address; empty = logging off */
+var BOOK="";   /* booking page address; empty = email fallback */
+
+var q=new URLSearchParams(location.search), slug=(q.get("s")||"").toLowerCase(), src=q.get("src")||"direct";
+var shop=SHOPS[slug]||null, cl=shop?CLOSURES[shop.c]:null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function track(evt){if(!HOOK)return;try{var b=JSON.stringify({evt:evt,shop:slug||"",src:src,t:new Date().toISOString()});if(navigator.sendBeacon){navigator.sendBeacon(HOOK,new Blob([b],{type:"text/plain"}))}else{fetch(HOOK,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-evt]");if(a)track(a.getAttribute("data-evt"))});
+track("view");
+if(BOOK){document.getElementById("bookbtn").href=BOOK}
+
+/* ---------- personalise for the shop in the link ---------- */
+if(shop){
+  var miles=shop.d<=1?(shop.d+" miles"):(shop.d+" miles");
+  document.title=cl.name+" closed. "+shop.n+" is "+shop.d+" miles away. | Foot Traffic Co";
+  document.getElementById("eyebrow").textContent="For "+shop.n;
+  document.getElementById("headline").innerHTML="<b>"+esc(cl.name)+"</b> closed. Its customers are <b>"+shop.d+" miles</b> from your door.";
+  document.getElementById("lede").textContent=cl.name+" at "+cl.street+" has permanently closed, so its regulars need a new "+cl.kind+". We run local ads to the people who live, work and drive around that address, and point them to you. One flat monthly price with the ad spend included, and nothing for you to manage.";
+  document.querySelectorAll("a[data-pack]").forEach(function(a){a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(slug)});
+  var sec=document.getElementById("yourmap");sec.hidden=false;
+  document.getElementById("mapsub").textContent="The red pin is "+cl.name+". The green pin is "+shop.n+", "+shop.d+" miles away. Your ads run heaviest inside the circle and reach drivers up to 10 miles out.";
+  document.getElementById("lg-closed").textContent=cl.name+" (closed)";
+  document.getElementById("lg-you").textContent=shop.n;
+  if(window.L){
+    var map=L.map("map",{scrollWheelZoom:false}).setView([cl.lat,cl.lng],14);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+    var circle=L.circle([cl.lat,cl.lng],{radius:1609,color:"#e85d04",weight:2,dashArray:"8 6",fillColor:"#e85d04",fillOpacity:.1}).addTo(map);
+    L.circleMarker([cl.lat,cl.lng],{radius:9,color:"#fff",weight:2,fillColor:"#c1121f",fillOpacity:1}).addTo(map).bindTooltip(cl.name+" (closed)",{permanent:true,direction:"bottom",offset:[0,8]});
+    L.circleMarker([shop.lat,shop.lng],{radius:9,color:"#fff",weight:2,fillColor:"#2d6a4f",fillOpacity:1}).addTo(map).bindTooltip(shop.n,{permanent:true,direction:"top",offset:[0,-8]});
+    map.fitBounds(circle.getBounds().extend([shop.lat,shop.lng]).pad(.08));
+  }
+}
+
+/* ---------- 30-second explainer ---------- */
+var kind=cl?cl.kindShort:"shop", near=shop?shop.d+" miles away":"just down the street";
+var roads='<rect width="400" height="200" fill="#e9ece2"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 60 L410 40" stroke-width="9"/><path d="M-10 150 L410 165" stroke-width="9"/><path d="M150 -10 L180 210" stroke-width="11"/><path d="M300 -10 L280 210" stroke-width="8"/><path d="M60 -10 L90 210" stroke-width="7"/></g>';
+function pin(x,y,c){return '<path d="M'+x+' '+y+' l-9 -21 a10.5 10.5 0 1 1 18 0 z" fill="'+c+'"/><circle cx="'+x+'" cy="'+(y-25)+'" r="3.6" fill="#fff"/>'}
+function store(x,c,dark){return '<rect x="'+x+'" y="80" width="62" height="80" fill="'+c+'"/><rect x="'+(x-3)+'" y="74" width="68" height="12" rx="2" fill="'+(dark?"#3b4048":"#14213d")+'"/><rect x="'+(x+8)+'" y="100" width="20" height="26" fill="'+(dark?"#2a2e35":"#fff")+'" opacity=".85"/><rect x="'+(x+36)+'" y="112" width="18" height="48" fill="'+(dark?"#2a2e35":"#fff")+'" opacity=".85"/>'}
+var ppl=[[110,70],[150,150],[250,60],[290,140],[80,130],[320,95],[215,165],[175,45]];
+var FRAMES=[
+ {t:"A shop on your street just closed.",s:'<rect width="400" height="200" fill="#dfe7ee"/><rect y="160" width="400" height="40" fill="#c9cdd2"/>'+store(20,"#f4d9a0")+store(95,"#bfe0c5")+store(170,"#666c77",true)+store(245,"#f3c1c1")+store(320,"#cfd8f5")+'<rect x="172" y="128" width="58" height="18" rx="2" fill="#fff"/><text x="201" y="141" text-anchor="middle" font-size="11" font-weight="800" fill="#c1121f">CLOSED</text>'},
+ {t:"Its regulars still need a "+kind+".",s:roads+pin(200,115,"#c1121f")+ppl.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#14213d"/>'}).join("")+'<rect x="226" y="18" width="160" height="30" rx="15" fill="#fff" stroke="#14213d" stroke-width="1.5"/><text x="306" y="38" text-anchor="middle" font-size="14" fill="#14213d">"'+kind+' near me"</text>'},
+ {t:"We map the area its customers came from.",s:roads+'<circle cx="200" cy="100" r="170" fill="rgba(232,93,4,.05)" stroke="#e85d04" stroke-width="1.5" stroke-dasharray="4 7"/><circle cx="200" cy="100" r="120" fill="rgba(232,93,4,.07)" stroke="#e85d04" stroke-width="2" stroke-dasharray="6 7"/><circle cx="200" cy="100" r="64" fill="rgba(232,93,4,.14)" stroke="#e85d04" stroke-width="2.5" stroke-dasharray="8 6"/>'+pin(200,115,"#c1121f")},
+ {t:"People in that area see your shop on their phones.",s:'<rect width="400" height="200" fill="#14213d"/><rect x="140" y="8" width="120" height="184" rx="14" fill="#0b1224" stroke="#55607a" stroke-width="2"/><rect x="148" y="22" width="104" height="156" rx="4" fill="#fff"/><rect x="154" y="30" width="92" height="52" rx="3" fill="#2d6a4f"/><text x="200" y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Your new '+kind+'</text><text x="200" y="68" text-anchor="middle" font-size="9.5" fill="#fff">'+near+'</text><text x="200" y="104" text-anchor="middle" font-size="10" fill="#1d1d1f">An offer for first-timers</text><text x="200" y="120" text-anchor="middle" font-size="9" fill="#777">with your own code</text><rect x="166" y="136" width="68" height="22" rx="11" fill="#e85d04"/><text x="200" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Directions</text>'},
+ {t:"They walk into yours.",s:roads+'<circle cx="200" cy="100" r="86" fill="rgba(232,93,4,.07)" stroke="#e85d04" stroke-width="1.5" stroke-dasharray="8 6"/>'+[[110,70],[150,150],[290,140],[80,130],[215,165]].map(function(p){return '<path d="M'+p[0]+' '+p[1]+' L250 78" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="5 5" fill="none"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#14213d"/>'}).join("")+pin(200,115,"#9aa0a8")+pin(250,80,"#2d6a4f")+'<rect x="266" y="44" width="86" height="24" rx="4" fill="#2d6a4f"/><text x="309" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">YOU · OPEN</text>'},
+ {t:"One flat price. Start now, or talk first.",s:'<rect width="400" height="200" fill="#14213d"/><text x="200" y="70" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">FOOT TRAFFIC <tspan fill="#e85d04">CO</tspan></text><text x="200" y="110" text-anchor="middle" font-size="17" fill="#ffd166">From $349 a month, ad spend included</text><text x="200" y="146" text-anchor="middle" font-size="13" fill="#dfe4ee">Packages are just below</text>'}
+];
+var stage=document.getElementById("stage"),dots=document.getElementById("dots"),capt=document.getElementById("capt"),capn=document.getElementById("capn"),pp=document.getElementById("pp"),cur=0,timer=null,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+FRAMES.forEach(function(f,i){stage.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">'+f.s+'</svg>');var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Step "+(i+1)+": "+f.t);b.onclick=function(){show(i);stop()};dots.appendChild(b)});
+function show(i){cur=i;[].forEach.call(stage.children,function(s,k){s.classList.toggle("on",k===i)});[].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k<=i)});capt.textContent=FRAMES[i].t;capn.textContent=(i+1)+" of "+FRAMES.length}
+function play(){playing=true;pp.textContent="Pause";clearInterval(timer);timer=setInterval(function(){show((cur+1)%FRAMES.length)},5000)}
+function stop(){playing=false;pp.textContent="Play";clearInterval(timer)}
+pp.onclick=function(){playing?stop():play()};
+show(0);if(playing)play();else stop();
+</script>
+</body>
+</html>
