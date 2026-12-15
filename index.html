@@ -257,13 +257,13 @@ var SHOPS={
  "groomed-by-adrian":{"c":"co","n":"Groomed by Adrian","d":3.0,"lat":33.8427342,"lng":-84.3802219,"t":{"n1":"$79,000","c1":"a year Coatly Bath and Groom's 124 reviewers alone spend on grooming, at your grooms from $80","n2":"$640","c2":"what one regular is worth to you in a year, at 8 grooms a year","n3":"5","c3":"extra grooms a month covers the $349 Starter package","w":"These are estimates. 124 Google reviewers x 8 grooms a year x $80 = $79,360. One regular: 8 x $80 = $640. $349 / $80 = 5 grooms, rounded up. This uses your starting price."},t:{"n1":"$79,000","c1":"a year Coatly Bath and Groom's 124 reviewers alone spend on grooming, at your $80 starting price","n2":"$640","c2":"what one regular is worth to you in a year, at 8 grooms a year","n3":"5","c3":"extra grooms a month covers the $349 Starter package","w":"These are estimates. 124 Google reviewers x 8 grooms a year x $80 = $79,360. One regular: 8 x $80 = $640. $349 / $80 = 5 grooms, rounded up. No published figures were found for Coatly, so this uses its Google review count. This uses your starting price."}}
 };
 /* ---------- settings ---------- */
-var HOOK="";   /* click-logging address; empty = logging off */
+var HOOK="https://hook.us2.make.com/gdi49dq7n2yphknhxo5x8mlc296p1rz7";   /* click-logging address; empty = logging off */
 var BOOK="";   /* booking page address; empty = email fallback */
 
 var q=new URLSearchParams(location.search), slug=(q.get("s")||"").toLowerCase(), src=q.get("src")||"direct";
 var shop=SHOPS[slug]||null, cl=shop?CLOSURES[shop.c]:null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function track(evt){if(!HOOK)return;try{var b=JSON.stringify({evt:evt,shop:slug||"",src:src,t:new Date().toISOString()});if(navigator.sendBeacon){navigator.sendBeacon(HOOK,new Blob([b],{type:"text/plain"}))}else{fetch(HOOK,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}}
+function track(evt){if(!HOOK)return;if(evt==="view"&&!shop)return;try{var b=new URLSearchParams({evt:evt,shop:slug||"",src:src,t:new Date().toISOString()});if(navigator.sendBeacon){navigator.sendBeacon(HOOK,b)}else{fetch(HOOK,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}}catch(e){}}
 document.addEventListener("click",function(e){var a=e.target.closest("[data-evt]");if(a)track(a.getAttribute("data-evt"))});
 track("view");
 if(BOOK){document.getElementById("bookbtn").href=BOOK}
