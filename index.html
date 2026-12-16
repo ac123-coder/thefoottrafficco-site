@@ -79,7 +79,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:15px}
 footer a{color:var(--mute)}
 @media (max-width:520px){.wide{display:none}}
 @media (prefers-reduced-motion:reduce){.stage svg{transition:none}html{scroll-behavior:auto}}
-.past{padding:30px 0}.pastk{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mute);text-align:center}.pastg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.pastg li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(20,33,61,.1);border-radius:10px;padding:12px 12px;color:var(--navy)}.pastg svg{width:26px;height:26px;flex:none;color:#7b8494}.pastg b{display:block;font-size:14px;line-height:1.2}.pastg span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}@media(max-width:900px){.pastg{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.pastg b{font-size:13px}}
+.who{padding:26px 0 0}.who .pastk{margin-bottom:8px}.whot{max-width:640px;margin:0 auto;font-size:15px;line-height:1.55;color:var(--mute);text-align:center}.past{padding:30px 0}.pastk{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mute);text-align:center}.pastg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.pastg li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(20,33,61,.1);border-radius:10px;padding:12px 12px;color:var(--navy)}.pastg svg{width:26px;height:26px;flex:none;color:#7b8494}.pastg b{display:block;font-size:14px;line-height:1.2}.pastg span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}@media(max-width:900px){.pastg{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.pastg b{font-size:13px}}
 .nums{margin-top:28px}.nums h3{margin:0 0 12px;font-size:20px}.numg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.numg>div{background:#fff;border:1px solid rgba(20,33,61,.1);border-radius:12px;padding:16px 18px}.numg b{display:block;font-size:32px;line-height:1.1;color:var(--navy);font-weight:800}.numg span{display:block;font-size:14px;color:var(--mute);margin-top:6px}.numw{font-size:12.5px;color:var(--mute);margin:10px 0 0;max-width:none}@media(max-width:700px){.numg{grid-template-columns:1fr}}
 </style>
 </head>
@@ -185,6 +185,13 @@ footer a{color:var(--mute)}
     <details><summary>What results can I expect?</summary><p>Every month you get a report showing people reached, clicks, calls, direction requests and offer codes used, so you can see exactly what the ads are doing. If an ad is not pulling its weight in the first 30 days, we change it at no charge.</p></details>
     <details><summary>Why a three-month minimum?</summary><p>People who lose their regular spot try a few places before they settle. One month gets you noticed; three gives them time to come back.</p></details>
     <details><summary>Who are you?</summary><p>Foot Traffic Co is an Atlanta company. We only work with independent, locally owned businesses, and we help them pick up customers when a nearby business closes. Call or text Alex any time.</p></details>
+  </div>
+</section>
+
+<section class="who" id="who" aria-labelledby="h-who">
+  <div class="wrap">
+    <p class="pastk" id="h-who">WHO'S BEHIND FOOT TRAFFIC CO</p>
+    <p class="whot">I'm Alex. My background is product development and marketing for small-business cards at a Fortune 500 company, growth at a venture-backed startup then valued at about $800 million, and advising independent retail and wholesale owners around metro Atlanta. I studied economics and hold an MBA from Emory. Foot Traffic Co brings that big-company marketing discipline to the business on the corner.</p>
   </div>
 </section>
 
@@ -334,6 +341,7 @@ if(shop){
   document.getElementById("lede").textContent=(cl.lede1||(cl.name+" at "+cl.street+" has permanently closed, so its regulars need a new "+cl.kind+"."))+" We run local ads to the people who live, work and drive around that address, and point them to you. One flat monthly price with the ad spend included, and nothing for you to manage.";
   document.querySelectorAll("a[data-pack]").forEach(function(a){a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(slug)});
   var sec=document.getElementById("yourmap");sec.hidden=false;
+  var who=document.getElementById("who");if(who)who.hidden=true;
   document.getElementById("mapsub").textContent="The red pin is "+cl.name+". The green pin is "+shop.n+", "+shop.d+" miles away. Your ads run heaviest inside the circle and reach drivers up to 10 miles out.";
   if(shop.t){var T=shop.t,G=function(i,v){document.getElementById(i).textContent=v};G("n-up",T.n1);G("n-up-l",T.c1);G("n-val",T.n2);G("n-val-l",T.c2);G("n-be",T.n3);G("n-be-l",T.c3);G("n-work",T.w);document.getElementById("nums").hidden=false}
   else if(cl.rev&&shop.p){var P=shop.p,VIS=12,FEE=349,val=P*VIS,up=cl.rev*val,upR=Math.round(up/1000)*1000,be=Math.ceil(FEE/P),$=function(n){return "$"+n.toLocaleString("en-US")};
