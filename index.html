@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foot Traffic Co | A shop near you closed. Reach its customers.</title>
+<title>Foot Traffic Co | When a business near you closes, reach its customers.</title>
 <meta name="description" content="When a business near you closes, Foot Traffic Co runs local ads to the people who live, work and drive around it and points them to you. Flat monthly price, ad spend included.">
+<link rel="canonical" href="https://thefoottrafficco.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foot Traffic Co">
+<meta property="og:title" content="Foot Traffic Co | When a business near you closes, reach its customers.">
+<meta property="og:description" content="When a business near you closes, Foot Traffic Co runs local ads to the people who live, work and drive around it and points them to you. Flat monthly price, ad spend included.">
+<meta property="og:url" content="https://thefoottrafficco.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EF%3Ctspan fill='%23e85d04'%3ET%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Foot Traffic Co","url":"https://thefoottrafficco.com/","email":"alex@thefoottrafficco.com","telephone":"+1-404-775-5059","address":{"@type":"PostalAddress","streetAddress":"1331 Spring St NW","addressLocality":"Atlanta","addressRegion":"GA","postalCode":"30309","addressCountry":"US"},"areaServed":"Georgia, United States","description":"When a business near you closes, Foot Traffic Co runs local ads to the people who live, work and drive around it and points them to you. Flat monthly price, ad spend included."}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--navy:#14213d;--orange:#e85d04;--gold:#ffd166;--green:#2d6a4f;--cream:#f6f4ee;--ink:#1d1d1f;--mute:#5b6270;--line:#e3e0d6}
@@ -17,7 +26,7 @@ header{background:var(--navy);color:#fff}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
 .logo{font-weight:900;letter-spacing:.02em;font-size:19px;text-decoration:none;white-space:nowrap}
 .logo i{color:var(--orange);font-style:normal}
-.bar a.tel{font-size:15px;text-decoration:none;color:var(--gold);white-space:nowrap}
+.bar a.tel{font-size:15px;text-decoration:none;color:var(--gold);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin-right:-10px}
 .hero{padding:34px 0 46px}
 .eyebrow{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
 h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 16px;font-weight:850;text-wrap:balance}
@@ -25,7 +34,7 @@ h1 b{color:var(--gold);font-weight:inherit}
 .lede{font-size:clamp(17px,2.4vw,20px);max-width:660px;margin:0 0 24px;color:#dfe4ee}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;cursor:pointer}
-.btn.go{background:var(--orange);color:#fff}
+.btn.go{background:#c2410c;color:#fff}
 .btn.talk{border-color:#fff;color:#fff}
 .btn.dark{border-color:var(--navy);color:var(--navy)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -91,8 +100,8 @@ footer a{color:var(--mute)}
       <a class="tel" href="tel:+14047755059" data-evt="tap_phone_top"><span class="wide">Call or text Alex: </span>404-775-5059</a>
     </div>
     <div class="hero">
-      <p class="eyebrow" id="eyebrow">For independent local shops in Atlanta</p>
-      <h1 id="headline">A shop near you just closed. Its customers need somewhere new.</h1>
+      <p class="eyebrow" id="eyebrow">For independent, locally owned businesses in Georgia</p>
+      <h1 id="headline">When a business near you closes, we send its customers to you.</h1>
       <p class="lede" id="lede">We run local ads to the people who live, work and drive around the closed shop, and point them to the nearest open one: you. One flat monthly price with the ad spend included, and nothing for you to manage.</p>
       <div class="cta">
         <a class="btn go" href="#packages" data-evt="cta_start_hero">Ready to go? Start now</a>
@@ -334,15 +343,16 @@ if(BOOK){document.getElementById("bookbtn").href=BOOK}
 
 /* ---------- personalise for the shop in the link ---------- */
 if(shop){
-  var miles=shop.d<=1?(shop.d+" miles"):(shop.d+" miles");
-  document.title=cl.name+" "+(cl.verb||"closed.")+" "+shop.n+" is "+shop.d+" miles away. | Foot Traffic Co";
+  var miles=shop.d+(shop.d===1?" mile":" miles");
+  document.title=cl.name+" "+(cl.verb||"closed.")+" "+shop.n+" is "+miles+" away. | Foot Traffic Co";
   document.getElementById("eyebrow").textContent="For "+shop.n;
-  document.getElementById("headline").innerHTML="<b>"+esc(cl.name)+"</b> "+(cl.verb||"closed.")+" Its "+(cl.people||"customers")+" are <b>"+shop.d+" miles</b> from your door.";
+  document.getElementById("headline").innerHTML="<b>"+esc(cl.name)+"</b> "+(cl.verb||"closed.")+" Its "+(cl.people||"customers")+" are <b>"+miles+"</b> from your door.";
   document.getElementById("lede").textContent=(cl.lede1||(cl.name+" at "+cl.street+" has permanently closed, so its regulars need a new "+cl.kind+"."))+" We run local ads to the people who live, work and drive around that address, and point them to you. One flat monthly price with the ad spend included, and nothing for you to manage.";
   document.querySelectorAll("a[data-pack]").forEach(function(a){a.href+=(a.href.indexOf("?")<0?"?":"&")+"client_reference_id="+encodeURIComponent(slug)});
   var sec=document.getElementById("yourmap");sec.hidden=false;
   var who=document.getElementById("who");if(who)who.hidden=true;
-  document.getElementById("mapsub").textContent="The red pin is "+cl.name+". The green pin is "+shop.n+", "+shop.d+" miles away. Your ads run heaviest inside the circle and reach drivers up to 10 miles out.";
+  var nx=document.createElement("meta");nx.name="robots";nx.content="noindex";document.head.appendChild(nx);
+  document.getElementById("mapsub").textContent="The red pin is "+cl.name+". The green pin is "+shop.n+", "+miles+" away. Your ads run heaviest inside the circle and reach drivers up to 10 miles out.";
   if(shop.t){var T=shop.t,G=function(i,v){document.getElementById(i).textContent=v};G("n-up",T.n1);G("n-up-l",T.c1);G("n-val",T.n2);G("n-val-l",T.c2);G("n-be",T.n3);G("n-be-l",T.c3);G("n-work",T.w);document.getElementById("nums").hidden=false}
   else if(cl.rev&&shop.p){var P=shop.p,VIS=12,FEE=349,val=P*VIS,up=cl.rev*val,upR=Math.round(up/1000)*1000,be=Math.ceil(FEE/P),$=function(n){return "$"+n.toLocaleString("en-US")};
     var at=shop.pk==="own"?"at your "+$(P)+" "+cl.unit:shop.pk==="from"?"at your "+$(P)+" regular "+cl.unit:shop.pk==="about"?"at about "+$(P)+" a "+cl.unit:"at a typical Atlanta "+cl.unit+" of "+$(P);
